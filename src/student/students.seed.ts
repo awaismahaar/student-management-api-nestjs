@@ -1,0 +1,226 @@
+// src/students/students.seed.ts
+import { Injectable, OnModuleInit } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import * as bcrypt from 'bcrypt';
+import { Student, StudentDocument, Role } from './schemas/student.schema';
+
+@Injectable()
+export class StudentSeeder implements OnModuleInit {
+  constructor(
+    @InjectModel(Student.name)
+    private readonly studentModel: Model<StudentDocument>,
+  ) {}
+
+  async onModuleInit() {
+    const count = await this.studentModel.countDocuments();
+    if (count > 0) return; // already seeded
+
+    const hash = (pw: string) => bcrypt.hash(pw, 10);
+    await this.studentModel.insertMany([
+      {
+        firstName: 'Super',
+        lastName: 'Admin',
+        email: 'admin@school.com',
+        password: await hash('Admin@123'),
+        role: Role.ADMIN,
+        enrolledCourses: [],
+        grade: null,
+        isActive: true,
+        lastLoginAt: null,
+      },
+
+      {
+        firstName: 'Ali',
+        lastName: 'Khan',
+        email: 'ali.khan@school.com',
+        password: await hash('Ali@1234'),
+        enrolledCourses: ['Math', 'Physics'],
+        grade: 3.2,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Ahmed',
+        lastName: 'Raza',
+        email: 'ahmed.raza@school.com',
+        password: await hash('Ahmed@1234'),
+        enrolledCourses: ['Biology'],
+        grade: 3.5,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Sara',
+        lastName: 'Ali',
+        email: 'sara.ali@school.com',
+        password: await hash('Sara@1234'),
+        enrolledCourses: ['Chemistry', 'Math'],
+        grade: 3.8,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Ayesha',
+        lastName: 'Malik',
+        email: 'ayesha.malik@school.com',
+        password: await hash('Ayesha@1234'),
+        enrolledCourses: ['English'],
+        grade: 3.1,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Usman',
+        lastName: 'Tariq',
+        email: 'usman.tariq@school.com',
+        password: await hash('Usman@1234'),
+        enrolledCourses: ['Physics'],
+        grade: 2.9,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Fatima',
+        lastName: 'Noor',
+        email: 'fatima.noor@school.com',
+        password: await hash('Fatima@1234'),
+        enrolledCourses: ['Math', 'English'],
+        grade: 3.7,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Bilal',
+        lastName: 'Sheikh',
+        email: 'bilal.sheikh@school.com',
+        password: await hash('Bilal@1234'),
+        enrolledCourses: ['Chemistry'],
+        grade: 2.8,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Hassan',
+        lastName: 'Mehmood',
+        email: 'hassan.mehmood@school.com',
+        password: await hash('Hassan@1234'),
+        enrolledCourses: ['Physics', 'Math'],
+        grade: 3.4,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Zainab',
+        lastName: 'Iqbal',
+        email: 'zainab.iqbal@school.com',
+        password: await hash('Zainab@1234'),
+        enrolledCourses: ['Biology'],
+        grade: 3.6,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Hamza',
+        lastName: 'Yousaf',
+        email: 'hamza.yousaf@school.com',
+        password: await hash('Hamza@1234'),
+        enrolledCourses: ['Math'],
+        grade: 2.7,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Noor',
+        lastName: 'Fatima',
+        email: 'noor.fatima@school.com',
+        password: await hash('Noor@1234'),
+        enrolledCourses: ['English', 'Chemistry'],
+        grade: 3.9,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Saad',
+        lastName: 'Ahmed',
+        email: 'saad.ahmed@school.com',
+        password: await hash('Saad@1234'),
+        enrolledCourses: ['Physics'],
+        grade: 3.0,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Mariam',
+        lastName: 'Khalid',
+        email: 'mariam.khalid@school.com',
+        password: await hash('Mariam@1234'),
+        enrolledCourses: ['Biology', 'Chemistry'],
+        grade: 3.3,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Omer',
+        lastName: 'Farooq',
+        email: 'omer.farooq@school.com',
+        password: await hash('Omer@1234'),
+        enrolledCourses: ['Math'],
+        grade: 2.6,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Hira',
+        lastName: 'Shah',
+        email: 'hira.shah@school.com',
+        password: await hash('Hira@1234'),
+        enrolledCourses: ['English'],
+        grade: 3.5,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Danish',
+        lastName: 'Qureshi',
+        email: 'danish.qureshi@school.com',
+        password: await hash('Danish@1234'),
+        enrolledCourses: ['Physics', 'Chemistry'],
+        grade: 2.9,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Rabia',
+        lastName: 'Siddiqui',
+        email: 'rabia.siddiqui@school.com',
+        password: await hash('Rabia@1234'),
+        enrolledCourses: ['Biology'],
+        grade: 3.7,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Imran',
+        lastName: 'Aslam',
+        email: 'imran.aslam@school.com',
+        password: await hash('Imran@1234'),
+        enrolledCourses: ['Math', 'Physics'],
+        grade: 2.5,
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        firstName: 'Kiran',
+        lastName: 'Zafar',
+        email: 'kiran.zafar@school.com',
+        password: await hash('Kiran@1234'),
+        enrolledCourses: ['English', 'Biology'],
+        grade: 3.8,
+        isActive: true,
+        lastLoginAt: null,
+      },
+    ]);
+    console.log('✅ Database seeded');
+  }
+}

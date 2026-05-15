@@ -1,0 +1,26 @@
+### Register a new user
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+    "name": "Muhammad Awais",
+    "email": "awais12345@gmail.com",
+    "password": "Awais!678"
+}
+
+### login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "awais12345@gmail.com",
+    "password": "Awais!678"
+}
+
+### Profile
+Get http://localhost:3000/student/profile
+Content-Type: application/json
+
+### Profile
+Get http://localhost:3000/
+Content-Type: application/json
